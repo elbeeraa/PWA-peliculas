@@ -1,0 +1,20 @@
+{
+    "name": "Mi primera PWA - Elvira Carceller Zamora",
+    "short_name": "MiPWA-Elvira",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#EDDEE0",
+    "theme_color": "#D3B9B9",
+    "icons": [
+        {
+            "src": "icons/icono1.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/icono2.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

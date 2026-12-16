@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi primer PWA - Elvira Carceller Zamora</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" sizes="192x192" href="icons/icono1.png" />
+  </head>
+  <body>
+    <h1>Mi primera PWA - Elvira Carceller Zamora</h1>
+    <button id="btn">Haz click aquí</button>
+    <p id="mensaje"></p>
+
+    <script src="script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("service-worker.js")
+          .then(() => console.log("Service worker registrado"))
+          .catch((err) => console.log("Error:", err));
+      }
+    </script>
+  </body>
+</html>
