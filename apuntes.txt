@@ -1,0 +1,24 @@
+https://www.themoviedb.org/   -> En clase no me carga la página
+
+CUENTA
+
+elviraPWA
+ContraPWA1234
+
+TOKEN DE ACCESO DE LECTURA
+
+eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiNzFlMGNkOWNlMzE3YWMxZTEyNjk0MmU2MDJhY2UzNyIsIm5iZiI6MTc5NzQyMzgwNS41NjMsInN1YiI6IjZiMjI4MmJkNDhmOTk2Zjk3MTk1ODYwYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.OHd6vQuowXHqYWc1raePnW_v-OC6i6HooQhgTnCnmkY
+
+CLAVE DE LA API
+
+b71e0cd9ce317ac1e126942e602ace37
+
+
+
+Por ejemplo, cuando abrimos CineTrack, app.js pedirá las películas a tmdb.js
+y después enviará los resultados a render.js para mostrarlos.
+
+https://developer.themoviedb.org/docs/authentication-application?utm_source=chatgpt.com
+Según la documentacion oficial de themoviedb, al hacer una consulta, necesito poner Authorization
+con mi token para que se me autorice porque si no dará error.
+
