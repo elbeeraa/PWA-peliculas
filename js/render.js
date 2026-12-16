@@ -1,52 +1,55 @@
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
-export function renderMovies(movies) {
+export function renderPeliculas(peliculas) {
   // Seleccionar el espacio donde aparecerán las películas
-  const container = document.getElementById("catalogGrid");
-
+  const container = document.getElementById("peliculas-grid");
   // Limpiar el contenido anterior
   container.innerHTML = "";
-
   // Recorrer todas las películas recibidas
-  movies.forEach((movie) => {
+  peliculas.forEach((pelicula) => {
     // Crear una tarjeta
-    const card = document.createElement("div");
-    card.classList.add("movie-card");
+    const tarjeta = document.createElement("div");
+    tarjeta.classList.add("pelicula-card");
 
     // Crear el cartel
     const poster = document.createElement("img");
 
-    if (movie.poster_path) {
-      poster.src = IMAGE_URL + movie.poster_path;
+    if (pelicula.poster_path) {
+      poster.src = IMAGE_URL + pelicula.poster_path;
     } else {
       poster.alt = "Cartel no disponible";
     }
+    poster.alt = `Cartel de ${pelicula.title}`;
 
-    poster.alt = `Cartel de ${movie.title}`;
+    //Crear las acciones
+    const acciones = document.createElement("div");
+    acciones.classList.add("acciones");
+    const botonLista = document.createElement("button");
+    botonLista.value = "aa";
+    const botonFavoritos = document.createElement("button");
+    acciones.appendChild(botonLista);
+    acciones.appendChild(botonFavoritos);
 
-    // Crear el título
-    const title = document.createElement("h3");
-    title.textContent = movie.title;
+    //Crear la informacion
+    const informacion = document.createElement("div");
+    informacion.classList.add("pelicula-info");
 
-    // Crear el año
-    const year = document.createElement("p");
+    const titulo = document.createElement("h3");
+    titulo.textContent = pelicula.title;
 
-    year.textContent = movie.release_date
-      ? movie.release_date.substring(0, 4)
-      : "Sin fecha";
+    const rating = document.createElement("span");
+    rating.classList.add("rating");
+    rating.textContent = Number(pelicula.vote_average).toFixed(1);
 
-    // Crear la puntuación
-    const rating = document.createElement("p");
-
-    rating.textContent = `★ ${Number(movie.vote_average).toFixed(1)}/10`;
+    informacion.appendChild(titulo);
+    informacion.appendChild(rating);
 
     // Introducir los elementos en la tarjeta
-    card.appendChild(poster);
-    card.appendChild(title);
-    card.appendChild(year);
-    card.appendChild(rating);
+    tarjeta.appendChild(poster);
+    tarjeta.appendChild(acciones);
+    tarjeta.appendChild(informacion);
 
     // Introducir la tarjeta en la página
-    container.appendChild(card);
+    container.appendChild(tarjeta);
   });
 }

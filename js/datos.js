@@ -1,12 +1,13 @@
 const API_TOKEN =
   "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiNzFlMGNkOWNlMzE3YWMxZTEyNjk0MmU2MDJhY2UzNyIsIm5iZiI6MTc5NzQyMzgwNS41NjMsInN1YiI6IjZiMjI4MmJkNDhmOTk2Zjk3MTk1ODYwYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.OHd6vQuowXHqYWc1raePnW_v-OC6i6HooQhgTnCnmkY";
+const API_URL = "https://api.themoviedb.org/3";
 
 /*ESTA FUNCIÓN LO QUE HACE ES QUE TE HACE LA CONEXIÓN CON LA API*/
 async function conexionApi(endpoint) {
     /*await es que la ejecución espere a que reciba respuesta. */
     const response = await fetch(API_URL + endpoint, {
         headers: {
-            Authorization: `Bearer ${TMDB_TOKEN}`
+            Authorization: `Bearer ${API_TOKEN}`
         }
     });
     const data = await response.json();
