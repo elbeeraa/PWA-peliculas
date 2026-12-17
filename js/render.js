@@ -25,8 +25,9 @@ export function renderPeliculas(peliculas) {
     const acciones = document.createElement("div");
     acciones.classList.add("acciones");
     const botonLista = document.createElement("button");
-    botonLista.value = "aa";
+    botonLista.textContent = "+";
     const botonFavoritos = document.createElement("button");
+    botonFavoritos.textContent = "☆";
     acciones.appendChild(botonLista);
     acciones.appendChild(botonFavoritos);
 
