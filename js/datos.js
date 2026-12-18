@@ -24,3 +24,8 @@ export async function getGeneros(){
     return data.genres;
 }
 
+export async function getPeliculasNombre(titulo){
+    const data = await conexionApi(`/search/movie?query=${titulo}&language=en-ES`);
+    return data.results;
+}
+
