@@ -19,3 +19,8 @@ export async function getPeliculasPopulares(){
     return data.results;
 }
 
+export async function getGeneros(){
+    const data = await conexionApi("/genre/movie/list?language=es-ES");
+    return data.genres;
+}
+

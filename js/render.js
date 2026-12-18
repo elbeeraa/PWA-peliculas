@@ -40,7 +40,15 @@ export function renderPeliculas(peliculas) {
 
     const rating = document.createElement("span");
     rating.classList.add("rating");
-    rating.textContent = Number(pelicula.vote_average).toFixed(1);
+    const numeroRating = Number(pelicula.vote_average).toFixed(1);
+    if(numeroRating < 5.0){
+      rating.classList.add("mal");
+    } else if(numeroRating < 7.5 && numeroRating > 5.0){
+      rating.classList.add("regular");
+    } else {
+      rating.classList.add("bien");
+    }
+    rating.textContent = numeroRating;
 
     informacion.appendChild(titulo);
     informacion.appendChild(rating);
@@ -52,5 +60,15 @@ export function renderPeliculas(peliculas) {
 
     // Introducir la tarjeta en la página
     container.appendChild(tarjeta);
+  });
+}
+
+export function renderGeneros(generos) {
+  const contenedorGeneros = document.getElementById("generos");
+  contenedorGeneros.innerHTML = "";
+  generos.forEach((genero) => {
+    const boton = document.createElement("button");
+    boton.textContent = genero.name;
+    contenedorGeneros.appendChild(boton);
   });
 }

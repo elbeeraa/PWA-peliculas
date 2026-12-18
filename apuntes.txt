@@ -15,10 +15,12 @@ b71e0cd9ce317ac1e126942e602ace37
 
 
 
-Por ejemplo, cuando abrimos CineTrack, app.js pedirá las películas a tmdb.js
+Por ejemplo, cuando abrimos CineTrack, app.js pedirá las películas a datos.js
 y después enviará los resultados a render.js para mostrarlos.
 
-https://developer.themoviedb.org/docs/authentication-application?utm_source=chatgpt.com
+https://developer.themoviedb.org/docs/authentication-application.com
 Según la documentacion oficial de themoviedb, al hacer una consulta, necesito poner Authorization
 con mi token para que se me autorice porque si no dará error.
 
+https://developer.themoviedb.org/reference/getting-started
+Aqui en la documentacion te dice que llamadas a la api tienes que hacer para recibir x datos

@@ -1,11 +1,19 @@
-import { getPeliculasPopulares } from "./datos.js";
-import { renderPeliculas } from "./render.js";
+import { getPeliculasPopulares, getGeneros } from "./datos.js";
+import { renderPeliculas, renderGeneros } from "./render.js";
 
 async function cargarPeliculasPopulares() {
     const peliculas = await getPeliculasPopulares();   
     renderPeliculas(peliculas);
 }
 
-cargarPeliculasPopulares();
-    
+async function cargarGeneros() {
+    const generos = await getGeneros();   
+    renderGeneros(generos);
+}
+
+window.addEventListener("load",function(){
+    cargarPeliculasPopulares();
+    cargarGeneros();
+});
+
 
