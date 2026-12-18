@@ -29,3 +29,8 @@ export async function getPeliculasNombre(titulo){
     return data.results;
 }
 
+export async function getPeliculasGenero(idGenero){
+    const data = await conexionApi(`/discover/movie?with_genres=${idGenero}&language=es-ES`);
+    return data.results;
+}
+

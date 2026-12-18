@@ -1,5 +1,10 @@
-import { getPeliculasPopulares, getGeneros, getPeliculasNombre } from "./datos.js";
+import { getPeliculasPopulares, getGeneros, getPeliculasNombre, getPeliculasGenero } from "./datos.js";
 import { renderPeliculas, renderGeneros } from "./render.js";
+
+let generos = [];
+const inputBusqueda = document.getElementById("inputBusqueda");
+const contenedorBotonesGenero = document.getElementById("generos");
+
 
 async function cargarPeliculasPopulares() {
     const peliculas = await getPeliculasPopulares();   
@@ -7,13 +12,9 @@ async function cargarPeliculasPopulares() {
 }
 
 async function cargarGeneros() {
-    const generos = await getGeneros();   
+    generos = await getGeneros();   
     renderGeneros(generos);
 }
-
-const inputBusqueda = document.getElementById("inputBusqueda");
-
-inputBusqueda.addEventListener("input",cargarPeliculasNombre)
 
 async function cargarPeliculasNombre() {
     let peliculas = {}
@@ -25,9 +26,26 @@ async function cargarPeliculasNombre() {
     renderPeliculas(peliculas);
 }
 
+async function cargarPeliculasGenero(boton){
+
+    const nombreGenero = boton.textContent;
+    const genero = generos.find(genero => genero.name === nombreGenero);
+    const idGenero = genero.id;
+
+    const peliculas = await getPeliculasGenero(idGenero);
+    renderPeliculas(peliculas);
+}
+
+//EVENTOS------------------------
+
 window.addEventListener("load",function(){
     cargarPeliculasPopulares();
     cargarGeneros();
 });
 
+inputBusqueda.addEventListener("input",cargarPeliculasNombre);
 
+contenedorBotonesGenero.addEventListener("click", function(e){
+    const boton = e.target;
+    cargarPeliculasGenero(boton);
+});
