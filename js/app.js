@@ -4,10 +4,12 @@ import { renderPeliculas, renderGeneros } from "./render.js";
 let generos = [];
 const inputBusqueda = document.getElementById("inputBusqueda");
 const contenedorBotonesGenero = document.getElementById("generos");
+const enunciado = document.getElementById("enunciado");
 
 
 async function cargarPeliculasPopulares() {
-    const peliculas = await getPeliculasPopulares();   
+    const peliculas = await getPeliculasPopulares();
+    enunciado.textContent = "Películas populares";
     renderPeliculas(peliculas);
 }
 
@@ -17,13 +19,14 @@ async function cargarGeneros() {
 }
 
 async function cargarPeliculasNombre() {
-    let peliculas = {}
+    let peliculas = [];
     if(inputBusqueda.value === ""){
-        peliculas = await getPeliculasPopulares();
+       cargarPeliculasPopulares();
     } else {
         peliculas = await getPeliculasNombre(inputBusqueda.value);
-    }   
-    renderPeliculas(peliculas);
+        enunciado.textContent = "Películas relacionadas con: " + inputBusqueda.value;
+        renderPeliculas(peliculas);
+    }
 }
 
 async function cargarPeliculasGenero(boton){
@@ -33,6 +36,7 @@ async function cargarPeliculasGenero(boton){
     const idGenero = genero.id;
 
     const peliculas = await getPeliculasGenero(idGenero);
+    enunciado.textContent = "Películas de " + nombreGenero;
     renderPeliculas(peliculas);
 }
 

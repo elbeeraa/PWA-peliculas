@@ -135,21 +135,21 @@ body {
 /* CATÁLOGO */
 
 .catalogo {
-    padding: 1rem 2% 2rem;
+    width: 95%;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 2rem 0;
 }
 
 .catalogo h2 {
     font-size: clamp(0.9rem, 1.4vw, 1.2rem);
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .peliculas-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
-    width: 95%;
-    max-width: 70rem;
-    margin: auto;
 }
 
 

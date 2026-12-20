@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Favoritos</title>
+
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="navbar">
+
+        <div class="logo">
+          <img src="" alt="logo">
+        </div>
+
+        <nav>
+            <a href="/index.html">Películas</a>
+            <a href="#">Mi lista</a>
+            <a href="/favoritos.html" class="active">Favoritos</a>
+        </nav>
+
+        <div class="online">
+            <span></span> ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO DE FAVORITOS -->
+    <main class="favoritos">
+
+        <h1>Mis películas favoritas</h1>
+
+        <p class="descripcion">
+            Todas las películas que me han gustado, en una misma lista.
+        </p>
+
+        <p class="contador" id="contador-favoritos">
+            0 películas favoritas
+        </p>
+
+        <section class="favoritos-grid" id="favoritos-grid"></section>
+
+        <p class="mensaje-vacio" id="mensaje-vacio" hidden>
+            Todavía no tienes películas favoritas.
+        </p>
+
+    </main>
+
+</body>
+</html>
