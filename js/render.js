@@ -1,4 +1,4 @@
-import { getFavoritos, alternarFavorito } from "./storage.js";
+import { getFavoritos, alternarFavorito, getVerMasTarde, alternarListaVerMasTarde } from "./storage.js";
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
 export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = false) {
@@ -44,13 +44,36 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     //Crear las acciones
     const acciones = document.createElement("div");
     acciones.classList.add("acciones");
+
+    //BOTON LISTA VER MÁS TARDE
     const botonLista = document.createElement("button");
+    botonLista.style.border = "none";
+    botonLista.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
     botonLista.textContent = "+";
+
+     const verMasTardeLista = getVerMasTarde();
+     const esListaVerMasTarde = verMasTardeLista.some(peliVerMasTarde => peliVerMasTarde.id === pelicula.id);
+     botonLista.textContent = esListaVerMasTarde ? "x" : "+";
+
+     botonLista.addEventListener("click", function() {
+        const añadido = alternarListaVerMasTarde(pelicula);
+        if (añadido) {
+            botonLista.textContent = "x";
+        } else {
+            botonLista.textContent = "+";
+            if (esPagLista) {
+                tarjeta.remove();
+                renderPeliculas(getVerMasTarde(), false, true);
+            }
+        }
+    });
+
 
     //BOTON FAVORITO
     const botonFavoritos = document.createElement("button");
+    botonFavoritos.style.border = "none";
+    botonFavoritos.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
 
-    // Obtener favoritos
     const favoritos = getFavoritos();
 
     // Comprobar si la película ya es favorita
@@ -60,7 +83,6 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     if (esFavorita) {
         botonFavoritos.classList.add("favorite");
     }
-
     // Evento click
     botonFavoritos.addEventListener("click", function() {
         const añadido = alternarFavorito(pelicula);

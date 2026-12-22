@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ver más tarde</title>
+
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="navbar">
+
+        <div class="logo">
+          <img src="" alt="logo">
+        </div>
+
+        <nav>
+            <a href="/index.html">Películas</a>
+            <a href="#" class="active">Ver más tarde</a>
+            <a href="/favoritos.html">Favoritos</a>
+        </nav>
+
+        <div class="online">
+            <span></span> ONLINE
+        </div>
+
+    </header>
+    
+    <!-- CONTENIDO DE FAVORITOS -->
+    <main class="catalogo">
+
+        <h2 id="enunciado">Mi lista para ver más tarde</h2>
+
+        <p class="descripcion">
+            Guarda las películas que quieras ver proximamente.
+        </p>
+
+        <section class="peliculas-grid" id="peliculas-grid"></section>
+
+        <p class="contenedor-vacio" id="contenedor-vacio" style="color: rgb(131, 94, 138);" hidden></p>
+
+    </main>
+</body>
+    <script type="module" src="./js/verTarde.js"></script>
+</html>
