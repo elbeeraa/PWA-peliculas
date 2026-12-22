@@ -34,25 +34,19 @@
 
 
     <!-- CONTENIDO DE FAVORITOS -->
-    <main class="favoritos">
+    <main class="catalogo">
 
-        <h1>Mis películas favoritas</h1>
+        <h2 id="enunciado">Mis películas favoritas</h2>
 
         <p class="descripcion">
             Todas las películas que me han gustado, en una misma lista.
         </p>
 
-        <p class="contador" id="contador-favoritos">
-            0 películas favoritas
-        </p>
+        <section class="peliculas-grid" id="peliculas-grid"></section>
 
-        <section class="favoritos-grid" id="favoritos-grid"></section>
-
-        <p class="mensaje-vacio" id="mensaje-vacio" hidden>
-            Todavía no tienes películas favoritas.
-        </p>
+        <p class="contenedor-vacio" id="contenedor-vacio" hidden></p>
 
     </main>
-
 </body>
+    <script type="module" src="./js/favoritos.js"></script>
 </html>

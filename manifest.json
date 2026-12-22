@@ -1,5 +1,5 @@
 {
-    "name": "Mi primera PWA - Elvira Carceller Zamora",
+    "name": "CineTrack",
     "short_name": "MiPWA-Elvira",
     "start_url": "./index.html",
     "display": "standalone",

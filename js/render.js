@@ -1,10 +1,30 @@
+import { getFavoritos, alternarFavorito } from "./storage.js";
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
-export function renderPeliculas(peliculas) {
+export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = false) {
   // Seleccionar el espacio donde aparecerán las películas
-  const container = document.getElementById("peliculas-grid");
+  const container = document.getElementById('peliculas-grid');
   // Limpiar el contenido anterior
   container.innerHTML = "";
+
+  //COMPROBAR SI PELICULAS ESTÁ VACIO
+
+  let contenedorMensaje = document.getElementById("contenedor-vacio");
+
+  if (peliculas.length === 0) {
+      contenedorMensaje.hidden = false;
+      if (esPagFavoritos) {
+          contenedorMensaje.textContent = "Todavía no tienes películas favoritas.";
+      } else if (esPagLista) {
+          contenedorMensaje.textContent = "Todavía no tienes películas en tu lista.";
+      } else {
+          contenedorMensaje.textContent = "No se han encontrado películas.";
+      }
+      return;
+  } else {
+      contenedorMensaje.hidden = true;
+  }
+
   // Recorrer todas las películas recibidas
   peliculas.forEach((pelicula) => {
     // Crear una tarjeta
@@ -26,8 +46,38 @@ export function renderPeliculas(peliculas) {
     acciones.classList.add("acciones");
     const botonLista = document.createElement("button");
     botonLista.textContent = "+";
+
+    //BOTON FAVORITO
     const botonFavoritos = document.createElement("button");
-    botonFavoritos.textContent = "☆";
+
+    // Obtener favoritos
+    const favoritos = getFavoritos();
+
+    // Comprobar si la película ya es favorita
+    const esFavorita = favoritos.some(favorito => favorito.id === pelicula.id);
+    //Poner el estilo dependiendo de si es favorita o no
+    botonFavoritos.textContent = esFavorita ? "★" : "☆";
+    if (esFavorita) {
+        botonFavoritos.classList.add("favorite");
+    }
+
+    // Evento click
+    botonFavoritos.addEventListener("click", function() {
+        const añadido = alternarFavorito(pelicula);
+        if (añadido) {
+            botonFavoritos.textContent = "★";
+            botonFavoritos.classList.add("favorite");
+        } else {
+            botonFavoritos.textContent = "☆";
+            botonFavoritos.classList.remove("favorite");
+            // Si estamos en favoritos, quitar la tarjeta
+            if (esPagFavoritos) {
+                tarjeta.remove();
+                renderPeliculas(getFavoritos(), true);
+            }
+        }
+    });
+
     acciones.appendChild(botonLista);
     acciones.appendChild(botonFavoritos);
 
@@ -50,8 +100,7 @@ export function renderPeliculas(peliculas) {
     }
     rating.textContent = numeroRating;
 
-    informacion.appendChild(titulo);
-    informacion.appendChild(rating);
+    informacion.appendChild(titulo, rating);
 
     // Introducir los elementos en la tarjeta
     tarjeta.appendChild(poster);
@@ -72,3 +121,9 @@ export function renderGeneros(generos) {
     contenedorGeneros.appendChild(boton);
   });
 }
+
+function comprobarFavorito(pelicula, favoritos){
+  return favoritos.some(favorito => favorito.id === pelicula.id);
+}
+
+
