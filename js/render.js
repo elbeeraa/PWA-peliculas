@@ -1,4 +1,12 @@
 import { getFavoritos, alternarFavorito, getVerMasTarde, alternarListaVerMasTarde } from "./storage.js";
+
+const iconoAnadir = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"> <path d="M12 5v14"></path> <path d="M5 12h14"></path> </svg>`;
+const iconoEliminar = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 6h18"></path> <path d="M8 6V4h8v2"></path> <path d="M19 6l-1 14H6L5 6"></path>
+<path d="M10 11v6"></path> <path d="M14 11v6"></path> </svg>`;
+const iconoFavorito = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star preview-icon">
+<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>`;
+const iconoNoFavorito = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-off preview-icon">
+<path d="m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152"/><path d="m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099"/><path d="m2 2 20 20"/></svg>`;
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
 export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = false) {
@@ -31,17 +39,21 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     const tarjeta = document.createElement("div");
     tarjeta.classList.add("pelicula-card");
 
-    // Crear el cartel
+    // Crear el poster
+    //Primero el enlace para poder ir a detalles
+    const enlacePoster = document.createElement("a");
+    enlacePoster.href = "detalles.html?id=" + pelicula.id;
+    //Creo la imagen
     const poster = document.createElement("img");
-
     if (pelicula.poster_path) {
       poster.src = IMAGE_URL + pelicula.poster_path;
     } else {
       poster.alt = "Cartel no disponible";
     }
     poster.alt = `Cartel de ${pelicula.title}`;
+    enlacePoster.appendChild(poster);
 
-    //Crear las acciones
+    //ACCIONES
     const acciones = document.createElement("div");
     acciones.classList.add("acciones");
 
@@ -49,25 +61,24 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     const botonLista = document.createElement("button");
     botonLista.style.border = "none";
     botonLista.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
-    botonLista.textContent = "+";
+    botonLista.innerHTML = iconoAnadir;
 
      const verMasTardeLista = getVerMasTarde();
-     const esListaVerMasTarde = verMasTardeLista.some(peliVerMasTarde => peliVerMasTarde.id === pelicula.id);
-     botonLista.textContent = esListaVerMasTarde ? "x" : "+";
+     const estaEnLista = verMasTardeLista.some(peliVerMasTarde => peliVerMasTarde.id === pelicula.id);
+     botonLista.innerHTML = estaEnLista ? iconoEliminar : iconoAnadir;
 
      botonLista.addEventListener("click", function() {
         const añadido = alternarListaVerMasTarde(pelicula);
         if (añadido) {
-            botonLista.textContent = "x";
+            botonLista.innerHTML = iconoEliminar;
         } else {
-            botonLista.textContent = "+";
+            botonLista.innerHTML = iconoAnadir;
             if (esPagLista) {
                 tarjeta.remove();
                 renderPeliculas(getVerMasTarde(), false, true);
             }
         }
     });
-
 
     //BOTON FAVORITO
     const botonFavoritos = document.createElement("button");
@@ -79,7 +90,7 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     // Comprobar si la película ya es favorita
     const esFavorita = favoritos.some(favorito => favorito.id === pelicula.id);
     //Poner el estilo dependiendo de si es favorita o no
-    botonFavoritos.textContent = esFavorita ? "★" : "☆";
+    botonFavoritos.innerHTML = iconoFavorito;
     if (esFavorita) {
         botonFavoritos.classList.add("favorite");
     }
@@ -87,10 +98,8 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     botonFavoritos.addEventListener("click", function() {
         const añadido = alternarFavorito(pelicula);
         if (añadido) {
-            botonFavoritos.textContent = "★";
             botonFavoritos.classList.add("favorite");
         } else {
-            botonFavoritos.textContent = "☆";
             botonFavoritos.classList.remove("favorite");
             // Si estamos en favoritos, quitar la tarjeta
             if (esPagFavoritos) {
@@ -125,7 +134,7 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     informacion.appendChild(titulo, rating);
 
     // Introducir los elementos en la tarjeta
-    tarjeta.appendChild(poster);
+    tarjeta.appendChild(enlacePoster);
     tarjeta.appendChild(acciones);
     tarjeta.appendChild(informacion);
 
@@ -144,8 +153,48 @@ export function renderGeneros(generos) {
   });
 }
 
-function comprobarFavorito(pelicula, favoritos){
-  return favoritos.some(favorito => favorito.id === pelicula.id);
+export function renderDetalles(pelicula){
+  console.log(pelicula);
+
+  //POSTER
+  const poster = document.getElementById("detalle-poster");
+  if (pelicula.poster_path) {
+    poster.src = IMAGE_URL + pelicula.poster_path;
+  } else {
+    poster.alt = "Cartel no disponible";
+  }
+  poster.alt = `Cartel de ${pelicula.title}`;
+  console.log(poster);
+
+  //TITULO
+  const titulo = document.getElementById("detalle-titulo");
+  titulo.textContent = pelicula.title;
+
+  //AÑO
+  const anio = document.getElementById("detalle-anio");
+  anio.textContent = pelicula.release_date.split("-")[0];
+
+  //GENEROS
+  const generos = document.getElementById("detalle-generos");
+  const genres = pelicula.genres;
+  let textoGeneros = "";
+  for (let i = 0; i < genres.length; i++) {
+    const genero = genres[i];
+    if(genero === genres[genres.length - 1]){
+      textoGeneros += genero.name;
+    } else {
+      textoGeneros += genero.name + " - ";
+    }
+  }
+  generos.textContent = textoGeneros;
+
+  //DURACION
+  const duracion = document.getElementById("detalle-duracion");
+  duracion.textContent = pelicula.runtime + "min";
+
+  //DESCRIPCIÓN
+  const descripcion = document.getElementById("detalle-descripcion");
+  descripcion.textContent = pelicula.overview;
 }
 
 

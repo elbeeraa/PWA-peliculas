@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineTrack - Detalles</title>
+
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/detalles.css">
+
+    <link rel="icon" sizes="192x192" href="icons/icono1.png">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="icons/icono1.png" alt="CineTrack">
+        </div>
+
+        <nav>
+            <a href="index.html">Películas</a>
+            <a href="verTarde.html">Ver más tarde</a>
+            <a href="favoritos.html">Favoritos</a>
+        </nav>
+
+        <div class="online">
+            <span></span> ONLINE
+        </div>
+
+    </header>
+
+    <main class="detalle-pagina">
+
+        <a href="index.html" class="volver">
+            <span>←</span> Volver
+        </a>
+
+        <section class="detalle-card" id="detalle">
+
+            <div class="detalle-poster">
+                <img id="detalle-poster" src="" alt="">
+            </div>
+
+            <div class="detalle-info">
+                <h1 id="detalle-titulo"></h1>
+                <p id="detalle-anio" class="detalle-dato"></p>
+                <p id="detalle-generos" class="detalle-dato"></p>
+                <p id="detalle-duracion" class="detalle-dato"></p>
+
+                <!-- SINOPSIS -->
+                <div class="detalle-sinopsis">
+                    <h2>Sinopsis</h2>
+                    <p id="detalle-descripcion"></p>
+                </div>
+
+                <!-- SEPARADOR -->
+                <div class="detalle-separador"></div>
+
+                <!-- BOTONES -->
+                <div class="detalle-acciones">
+                    <button id="boton-lista" type="button">
+                        <span>+</span>
+                        Ver más tarde
+                    </button>
+
+                    <button id="boton-favoritos" type="button">
+                        <span>☆</span>
+                        Favoritos
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+    <script type="module" src="./js/detalles.js"></script>
+</html>

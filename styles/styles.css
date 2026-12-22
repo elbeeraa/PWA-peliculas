@@ -162,7 +162,9 @@ body {
     border-radius: 0.5rem;
     background: #29273b;
     box-shadow: 0 0.2rem 0.5rem #0005;
+    /*Para hacer mas smooth el movimiento de la tarjeta. Cuanto mas segundos pongas, mas lento.*/
     transition: transform 0.2s;
+    cursor: pointer;
 }
 
 .pelicula-card:hover {
@@ -176,6 +178,12 @@ body {
     display: block;
 }
 
+.poster-enlace {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .pelicula-card::after {
     content: "";
     position: absolute;
@@ -184,7 +192,6 @@ body {
         transparent,
         rgba(10, 9, 20, 0.92)
     );
-    pointer-events: none;
 }
 
 
@@ -219,6 +226,10 @@ body {
 
 .acciones button.favorite {
     color: #f3c83d;
+}
+
+.acciones svg {
+    width: 65%;
 }
 
 

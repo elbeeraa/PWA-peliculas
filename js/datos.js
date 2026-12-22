@@ -34,3 +34,8 @@ export async function getPeliculasGenero(idGenero){
     return data.results;
 }
 
+export async function getPeliculaId(idPelicula) {
+    const data = await conexionApi(`/movie/${idPelicula}?language=es-ES`);
+    return data;
+}
+
