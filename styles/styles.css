@@ -54,12 +54,15 @@ body {
     color: #39334f;
 }
 
-.online {
+.estado {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     font-size: clamp(0.7rem, 1vw, 0.95rem);
     font-weight: bold;
 }
 
-.online span {
+.estado span {
     display: inline-block;
     width: 0.6rem;
     height: 0.6rem;
