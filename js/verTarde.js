@@ -1,8 +1,8 @@
-import { getVerMasTarde } from "./storage.js";
+import { getDatosGuardados } from "./storage.js";
 import { renderPeliculas } from "./render.js";
 
 function cargarVerMasTarde(){
-    const peliculas = getVerMasTarde();
+    const peliculas = getDatosGuardados('verMasTarde');
     renderPeliculas(peliculas, false, true);
 }
 

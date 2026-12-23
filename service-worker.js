@@ -1,25 +1,25 @@
 const CACHE_PREFIX = 'CineTrack-';
 const CACHE_NAME = CACHE_PREFIX + 'v1';
 const APP_FILES = [
-  '.js/app.js',
-  '.js/datos.js',
-  '.js/detalles.js',
-  '.js/favoritos.js',
-  '.js/index.js',
-  '.js/render.js',
-  '.js/storage.js',
-  '.js/verTarde.js',
+  './js/datos.js',
+  './js/detalles.js',
+  './js/favoritos.js',
+  './js/index.js',
+  './js/render.js',
+  './js/storage.js',
+  './js/verTarde.js',
+  './js/pwa.js',
 
-  '.assets/icons/icono1.png',
-  '.assets/icons/icono2.png',
+  './assets/icons/icono1.png',
+  './assets/icons/icono2.png',
 
   './index.html',
   './favoritos.html',
   './detalles.html',
   './verTarde.html',
 
-  '.styles/detalles.css',
-  '.styles/styles.css',
+  './styles/detalles.css',
+  './styles/styles.css',
 
   './manifest.json'
 ];

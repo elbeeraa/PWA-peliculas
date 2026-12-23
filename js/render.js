@@ -1,12 +1,10 @@
-import { getFavoritos, alternarFavorito, getVerMasTarde, alternarListaVerMasTarde } from "./storage.js";
+import { getDatosGuardados, alternarFavorito, alternarListaVerMasTarde } from "./storage.js";
 
 const iconoAnadir = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"> <path d="M12 5v14"></path> <path d="M5 12h14"></path> </svg>`;
 const iconoEliminar = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 6h18"></path> <path d="M8 6V4h8v2"></path> <path d="M19 6l-1 14H6L5 6"></path>
 <path d="M10 11v6"></path> <path d="M14 11v6"></path> </svg>`;
 const iconoFavorito = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star preview-icon">
 <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>`;
-const iconoNoFavorito = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-off preview-icon">
-<path d="m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152"/><path d="m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099"/><path d="m2 2 20 20"/></svg>`;
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
 export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = false) {
@@ -63,7 +61,7 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     botonLista.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
     botonLista.innerHTML = iconoAnadir;
 
-     const verMasTardeLista = getVerMasTarde();
+     const verMasTardeLista = getDatosGuardados('verMasTarde');
      const estaEnLista = verMasTardeLista.some(peliVerMasTarde => peliVerMasTarde.id === pelicula.id);
      botonLista.innerHTML = estaEnLista ? iconoEliminar : iconoAnadir;
 
@@ -75,7 +73,7 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
             botonLista.innerHTML = iconoAnadir;
             if (esPagLista) {
                 tarjeta.remove();
-                renderPeliculas(getVerMasTarde(), false, true);
+                renderPeliculas(getDatosGuardados('verMasTarde'), false, true);
             }
         }
     });
@@ -85,7 +83,7 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     botonFavoritos.style.border = "none";
     botonFavoritos.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
 
-    const favoritos = getFavoritos();
+    const favoritos = getDatosGuardados('favoritos');
 
     // Comprobar si la película ya es favorita
     const esFavorita = favoritos.some(favorito => favorito.id === pelicula.id);
@@ -104,7 +102,7 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
             // Si estamos en favoritos, quitar la tarjeta
             if (esPagFavoritos) {
                 tarjeta.remove();
-                renderPeliculas(getFavoritos(), true);
+                renderPeliculas(getDatosGuardados('favoritos'), true);
             }
         }
     });

@@ -1,8 +1,8 @@
-import { getFavoritos } from "./storage.js";
+import { getDatosGuardados } from "./storage.js";
 import { renderPeliculas } from "./render.js";
 
 function cargarPeliculasFavoritas(){
-    const peliculas = getFavoritos();
+    const peliculas = getDatosGuardados('favoritos');
     renderPeliculas(peliculas, true);
 }
 

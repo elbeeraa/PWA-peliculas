@@ -15,7 +15,13 @@ async function conexionApi(endpoint) {
 }
 
 export async function getPeliculasPopulares(){
+    const peliculasGuardadas = localStorage.getItem("peliculasGuardadas");
+
+    if(!navigator.onLine && peliculasGuardadas){
+        return JSON.parse(peliculasGuardadas);
+    }
     const data = await conexionApi("/movie/popular?language=es-ES");
+    localStorage.setItem("peliculasGuardadas", JSON.stringify(data.results));
     return data.results;
 }
 
@@ -35,7 +41,13 @@ export async function getPeliculasGenero(idGenero){
 }
 
 export async function getPeliculaId(idPelicula) {
+    const clave = `detalle_${idPelicula}`;
+    const peliculaGuardada = localStorage.getItem(clave);
+    if(!navigator.onLine && peliculaGuardada){
+        return JSON.parse(peliculaGuardada);
+    }
     const data = await conexionApi(`/movie/${idPelicula}?language=es-ES`);
+    localStorage.setItem(clave, JSON.stringify(data));
     return data;
 }
 
