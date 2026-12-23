@@ -131,7 +131,8 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     }
     rating.textContent = numeroRating;
 
-    informacion.appendChild(titulo, rating);
+    informacion.appendChild(titulo);
+    informacion.appendChild(rating);
 
     // Introducir los elementos en la tarjeta
     tarjeta.appendChild(enlacePoster);

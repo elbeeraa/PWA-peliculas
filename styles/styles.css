@@ -31,6 +31,10 @@ body {
     font-size: clamp(1rem, 1.6vw, 1.45rem);
 }
 
+.logo img {
+    width: 25px;
+}
+
 .navbar nav {
     display: flex;
     gap: 0.45rem;
