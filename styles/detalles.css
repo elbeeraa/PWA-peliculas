@@ -130,64 +130,31 @@
 
 /* BOTONES */
 
-.detalle-acciones {
+#detalle-acciones{
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 10px;
 }
 
-.detalle-acciones button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-
-    padding: 0.65rem 1rem;
-
+#detalle-acciones button {
+    width: 48px;
+    height: 48px;
+    background-color: #29273d;
+    color: #c5b8ff;
     border: none;
-    border-radius: 2rem;
-
-    background: #c5b8ff;
-    color: #29243f;
-
-    font-size: 0.9rem;
-    font-weight: bold;
-
+    border-radius: 12px;
     cursor: pointer;
-
-    transition: background 0.2s, transform 0.2s;
 }
 
-.detalle-acciones button:hover {
-    background: #e0d9ff;
-    transform: translateY(-0.15rem);
+#detalle-acciones button svg {
+    width: 23px;
+    height: 23px;
 }
 
-.detalle-acciones button span {
-    font-size: 1.2rem;
-    font-weight: bold;
+#detalle-acciones button.favorite{
+    color: #f3c83d;
 }
 
-
-/* TABLETS */
-
-@media (max-width: 50rem) {
-
-    .detalle-card {
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        gap: 1.2rem;
-        padding: 1.2rem;
-    }
-
-    .detalle-poster img {
-        max-width: 100%;
-    }
-
-}
-
-
-/* MÓVILES */
-
+/*Responsive*/
 @media (max-width: 37rem) {
 
     .detalle-pagina {

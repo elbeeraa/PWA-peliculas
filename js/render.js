@@ -56,59 +56,13 @@ export function renderPeliculas(peliculas, esPagFavoritos = false, esPagLista = 
     acciones.classList.add("acciones");
 
     //BOTON LISTA VER MÁS TARDE
-    const botonLista = document.createElement("button");
-    botonLista.style.border = "none";
-    botonLista.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
-    botonLista.innerHTML = iconoAnadir;
-
-     const verMasTardeLista = getDatosGuardados('verMasTarde');
-     const estaEnLista = verMasTardeLista.some(peliVerMasTarde => peliVerMasTarde.id === pelicula.id);
-     botonLista.innerHTML = estaEnLista ? iconoEliminar : iconoAnadir;
-
-     botonLista.addEventListener("click", function() {
-        const añadido = alternarListaVerMasTarde(pelicula);
-        if (añadido) {
-            botonLista.innerHTML = iconoEliminar;
-        } else {
-            botonLista.innerHTML = iconoAnadir;
-            if (esPagLista) {
-                tarjeta.remove();
-                renderPeliculas(getDatosGuardados('verMasTarde'), false, true);
-            }
-        }
-    });
+    const botonLista = renderBotonLista(pelicula, esPagLista, tarjeta);
 
     //BOTON FAVORITO
-    const botonFavoritos = document.createElement("button");
-    botonFavoritos.style.border = "none";
-    botonFavoritos.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.4)";
-
-    const favoritos = getDatosGuardados('favoritos');
-
-    // Comprobar si la película ya es favorita
-    const esFavorita = favoritos.some(favorito => favorito.id === pelicula.id);
-    //Poner el estilo dependiendo de si es favorita o no
-    botonFavoritos.innerHTML = iconoFavorito;
-    if (esFavorita) {
-        botonFavoritos.classList.add("favorite");
-    }
-    // Evento click
-    botonFavoritos.addEventListener("click", function() {
-        const añadido = alternarFavorito(pelicula);
-        if (añadido) {
-            botonFavoritos.classList.add("favorite");
-        } else {
-            botonFavoritos.classList.remove("favorite");
-            // Si estamos en favoritos, quitar la tarjeta
-            if (esPagFavoritos) {
-                tarjeta.remove();
-                renderPeliculas(getDatosGuardados('favoritos'), true);
-            }
-        }
-    });
+    const botonFav = renderBotonFavoritos(pelicula, esPagFavoritos, tarjeta);
 
     acciones.appendChild(botonLista);
-    acciones.appendChild(botonFavoritos);
+    acciones.appendChild(botonFav);
 
     //Crear la informacion
     const informacion = document.createElement("div");
@@ -153,8 +107,7 @@ export function renderGeneros(generos) {
 }
 
 export function renderDetalles(pelicula){
-  console.log(pelicula);
-
+  //console.log(pelicula);
   //POSTER
   const poster = document.getElementById("detalle-poster");
   if (pelicula.poster_path) {
@@ -194,6 +147,66 @@ export function renderDetalles(pelicula){
   //DESCRIPCIÓN
   const descripcion = document.getElementById("detalle-descripcion");
   descripcion.textContent = pelicula.overview;
+
+  //BOTONES
+  let detalleBotones = document.getElementById("detalle-acciones");
+  detalleBotones.innerHTML = "";
+  const botonLista = renderBotonLista(pelicula, false, null);
+  const botonFav = renderBotonFavoritos(pelicula, false, null);
+  detalleBotones.appendChild(botonLista);
+  detalleBotones.appendChild(botonFav);
+  console.log("Botones añadidos:", detalleBotones.innerHTML);
+}
+
+function renderBotonFavoritos(pelicula, esPagFavoritos, tarjeta){
+  const botonFavoritos = document.createElement("button");
+  const favoritos = getDatosGuardados('favoritos');
+
+  // Comprobar si la película ya es favorita
+  const esFavorita = favoritos.some(favorito => favorito.id === pelicula.id);
+  //Poner el estilo dependiendo de si es favorita o no
+  botonFavoritos.innerHTML = iconoFavorito;
+  if (esFavorita) {
+    botonFavoritos.classList.add("favorite");
+  }
+
+  botonFavoritos.addEventListener("click", function() {
+    const añadido = alternarFavorito(pelicula);
+    if (añadido) {
+      botonFavoritos.classList.add("favorite");
+    } else {
+      botonFavoritos.classList.remove("favorite");
+      // Si estamos en favoritos, quitar la tarjeta
+      if (esPagFavoritos) {
+        tarjeta.remove();
+        renderPeliculas(getDatosGuardados('favoritos'), true);
+      }
+    }
+  });
+  return botonFavoritos;
+}
+
+function renderBotonLista(pelicula, esPagLista, tarjeta){
+  const botonLista = document.createElement("button");
+  botonLista.innerHTML = iconoAnadir;
+
+  const verMasTardeLista = getDatosGuardados('verMasTarde');
+  const estaEnLista = verMasTardeLista.some(peliVerMasTarde => peliVerMasTarde.id === pelicula.id);
+  botonLista.innerHTML = estaEnLista ? iconoEliminar : iconoAnadir;
+
+  botonLista.addEventListener("click", function() {
+    const añadido = alternarListaVerMasTarde(pelicula);
+    if (añadido) {
+      botonLista.innerHTML = iconoEliminar;
+    } else {
+      botonLista.innerHTML = iconoAnadir;
+        if (esPagLista) {
+          tarjeta.remove();
+          renderPeliculas(getDatosGuardados('verMasTarde'), false, true);
+        }
+      }
+  });
+  return botonLista;
 }
 
 

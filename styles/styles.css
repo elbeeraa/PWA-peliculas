@@ -1,6 +1,5 @@
 
 /* CONFIGURACIÓN GENERAL */
-
 * {
     margin: 0;
     padding: 0;
@@ -14,9 +13,9 @@ body {
     font-family: Arial, sans-serif;
 }
 
-
+/*clamp es tener un valor relativo pero poniendole un minimo y un maximo */
+/*1 rem -> 16px  relativo a la raiz html*/
 /* BARRA SUPERIOR */
-
 .navbar {
     min-height: 2.5rem;
     padding: 0.6rem 2%;
@@ -72,7 +71,7 @@ body {
 
 /* BUSCADOR */
 
-.hero {
+.buscador {
     min-height: 8rem;
     padding: 1.1rem 2% 1.3rem;
     background: #3c385b;
@@ -82,12 +81,12 @@ body {
     flex-direction: column;
 }
 
-.hero h2 {
+.buscador h2 {
     font-size: clamp(0.8rem, 1.2vw, 1rem);
     margin-bottom: 0.8rem;
 }
 
-.search-box {
+.contenedor-buscador {
     width: min(80%, 22rem);
     height: 2rem;
     background: white;
@@ -98,7 +97,7 @@ body {
     margin-bottom: 0.9rem;
 }
 
-.search-box input {
+.contenedor-buscador input {
     flex: 1;
     min-width: 0;
     border: none;
@@ -107,7 +106,7 @@ body {
     font-size: 0.9rem;
 }
 
-.search-box button {
+.contenedor-buscador button {
     width: 2rem;
     border: none;
     background: white;
@@ -216,11 +215,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
     width: clamp(1.4rem, 3vw, 1.9rem);
     height: clamp(1.4rem, 3vw, 1.9rem);
 
-    border: 0.06rem solid #22202d;
+    border: none;
     border-radius: 50%;
     background: #f5f4fb;
     color: #171522;
@@ -237,7 +236,6 @@ body {
 .acciones svg {
     width: 65%;
 }
-
 
 /* INFORMACIÓN */
 
@@ -287,16 +285,6 @@ body {
     margin-bottom: 2vh;
 }
 
-
-/* TABLETS */
-
-@media (max-width: 56.25rem) {
-
-    .peliculas-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-}
 
 
 /* MÓVILES */
